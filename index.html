@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GORJAZZ118 | ג'אז ובלוז לאירועים</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #F5F5F0;
+            --text-color: #121212;
+            --accent-color: #B8860B;
+            --secondary-bg: #EAEAE0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 1px solid rgba(184, 134, 11, 0.2);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--text-color);
+        }
+
+        .hero {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .hero-img-container {
+            width: 100%;
+            height: 500px;
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 1px solid var(--accent-color);
+        }
+
+        .hero-img-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+            margin: 20px auto 0;
+        }
+
+        .about {
+            background-color: var(--secondary-bg);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            text-align: center;
+        }
+
+        .weddings {
+            text-align: center;
+        }
+
+        .weddings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            padding: 30px;
+            border: 1px solid rgba(184, 134, 11, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+
+        .faq {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        .faq h2 {
+            color: var(--bg-color);
+        }
+
+        .faq-item {
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            border-bottom: 1px solid rgba(245, 245, 240, 0.1);
+            padding-bottom: 20px;
+        }
+
+        .faq-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+            font-family: 'Assistant', sans-serif;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+
+        .faq-item p {
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .instagram-cta {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            background-color: var(--bg-color);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(184, 134, 11, 0.1);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            height: 300px;
+            background-color: #000;
+            overflow: hidden;
+            border: 1px solid rgba(184, 134, 11, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        @media (max-width: 768px) {
+            .hero-img-container {
+                height: 300px;
+            }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>GORJAZZ118</h1>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-img-container">
+                <!-- Fallback to a styled text if no image yet, or use the path -->
+                <img src="images/hero.jpg" alt="GORJAZZ118" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'color: #B8860B; font-family: Playfair Display; font-size: 2rem;\'>GORJAZZ118</div>'">
+            </div>
+            <h2>מסע מוזיקלי רומנטי</h2>
+            <p>
+                מגשרים בין ניו יורק לניו אורלינס ועד תל אביב. חוויה תרבותית סוחפת המשלבת ג'אז ובלוז באווירה אינטימית ויוקרתית.
+            </p>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>הסיפור שלנו</h2>
+            </div>
+            <div class="about-content">
+                <p>
+                    אנחנו מביאים את הוויב הניו יורקי ללב תל אביב. ההרכב GORJAZZ118 מציע שילוב נדיר של מוזיקה איכותית, נוכחות בימתית אלגנטית ואווירה שמזכירה את מועדוני הג'אז הטובים בעולם.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="weddings" id="events">
+        <div class="container">
+            <div class="section-title">
+                <h2>קבלות פנים ואירועים</h2>
+            </div>
+            <p>מוזיקה חיה שמשדרגת כל אירוע לחוויה יוקרתית ובלתי נשכחת.</p>
+            <div class="weddings-grid">
+                <div class="card">
+                    <h3>קבלות פנים</h3>
+                    <p>ליווי מוזיקלי נעים ומרגש שיוצר את האווירה המושלמת לאורחים שלכם כבר מהרגע הראשון.</p>
+                </div>
+                <div class="card">
+                    <h3>אירועים פרטיים</h3>
+                    <p>הופעה חיה וסוחפת שמותאמת לאופי האירוע, עם רפרטואר עשיר של ג'אז ובלוז קלאסי.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <div class="gallery-item"><img src="images/1.jpg" alt="GORJAZZ118" onerror="this.parentElement.style.display='none'"></div>
+        <div class="gallery-item"><img src="images/2.jpg" alt="GORJAZZ118" onerror="this.parentElement.style.display='none'"></div>
+        <div class="gallery-item"><img src="images/3.jpg" alt="GORJAZZ118" onerror="this.parentElement.style.display='none'"></div>
+    </section>
+
+    <section class="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>למה אנחנו? שאלות ותשובות</h2>
+            </div>
+            
+            <div class="faq-item">
+                <h3>למה לבחור דווקא בג'אז ובלוז לאירוע שלי?</h3>
+                <p>ג'אז ובלוז משדרים אלגנטיות ועל-זמניות. זו מוזיקה שמאפשרת לאורחים לשוחח וליהנות מהאווירה מבלי להשתלט על האירוע, ובו בזמן מספקת ערך מוסף של הופעה חיה ואיכותית.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>האם המוזיקה לא תהיה חזקה מדי לקבלת פנים?</h3>
+                <p>ממש לא. אנחנו מומחים ביצירת "מוזיקת רקע נושמת". העוצמה מותאמת בדיוק לחלל ולאופי הקהל, כך שאפשר לדבר בנעימות וליהנות מהצלילים בו זמנית.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>איזה סוג של אווירה אתם מייצרים?</h3>
+                <p>האווירה שלנו נעה בין הרומנטיקה של ניו יורק לחספוס של ניו אורלינס. זהו שילוב של קלאסיקה עם טאץ' מודרני ותל-אביבי.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>האם אתם מנגנים גם שירים מוכרים?</h3>
+                <p>כן, הרפרטואר שלנו כולל את הסטנדרטים הגדולים של הג'אז והבלוז שכולם אוהבים, לצד עיבודים מיוחדים שנותנים להם חיים חדשים.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="instagram-cta">
+        <div class="container">
+            <div class="section-title">
+                <h2>עקבו אחרינו</h2>
+            </div>
+            <p>בואו לראות עוד מההופעות שלנו באינסטגרם</p>
+            <a href="https://www.instagram.com/gorjazz_duo/" class="btn" target="_blank">Instagram @gorjazz_duo</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 GORJAZZ118. כל הזכויות שמורות.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
